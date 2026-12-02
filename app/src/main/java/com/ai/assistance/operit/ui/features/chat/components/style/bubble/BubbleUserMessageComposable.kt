@@ -53,6 +53,7 @@ import com.ai.assistance.operit.data.preferences.DisplayPreferencesManager
 import com.ai.assistance.operit.data.preferences.UserPreferencesManager
 import com.ai.assistance.operit.ui.features.chat.components.attachments.AttachmentViewerDialog
 import com.ai.assistance.operit.ui.features.chat.components.attachments.ChatAttachment
+import com.ai.assistance.operit.ui.common.markdown.MarkdownAudioRenderer
 import com.ai.assistance.operit.ui.features.chat.components.style.common.HiddenUserMessagePlaceholderContent
 import com.ai.assistance.operit.api.chat.llmprovider.MediaLinkParser
 import com.ai.assistance.operit.util.ImageBitmapLimiter
@@ -319,24 +320,38 @@ fun BubbleUserMessageComposable(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 trailingAttachments.forEach { attachment ->
-                    AttachmentTag(
-                        attachment = attachment,
-                        textColor = textColor,
-                        backgroundColor = backgroundColor,
-                        enabled = enableDialogs,
-                        onClick = { attachmentData ->
-                            if (!enableDialogs) return@AttachmentTag
-                            selectedChatAttachment.value =
-                                ChatAttachment(
-                                    id = attachmentData.id,
-                                    filename = attachmentData.filename,
-                                    mimeType = attachmentData.type,
-                                    size = attachmentData.size,
-                                    content = attachmentData.content
-                                )
-                            showContentPreview.value = true
+                    if (attachment.type.startsWith("audio/")) {
+                        val rawId = attachment.id
+                        val audioUrl =
+                            when {
+                                rawId.startsWith("content://") ||
+                                    rawId.startsWith("file://") ||
+                                    rawId.startsWith("http") -> rawId
+                                else -> "file://$rawId"
+                            }
+                        Box(modifier = Modifier.width(220.dp)) {
+                            MarkdownAudioRenderer(audioMarkdown = "![voice]($audioUrl)")
                         }
-                    )
+                    } else {
+                        AttachmentTag(
+                            attachment = attachment,
+                            textColor = textColor,
+                            backgroundColor = backgroundColor,
+                            enabled = enableDialogs,
+                            onClick = { attachmentData ->
+                                if (!enableDialogs) return@AttachmentTag
+                                selectedChatAttachment.value =
+                                    ChatAttachment(
+                                        id = attachmentData.id,
+                                        filename = attachmentData.filename,
+                                        mimeType = attachmentData.type,
+                                        size = attachmentData.size,
+                                        content = attachmentData.content
+                                    )
+                                showContentPreview.value = true
+                            }
+                        )
+                    }
                     Spacer(modifier = Modifier.width(4.dp))
                 }
             }

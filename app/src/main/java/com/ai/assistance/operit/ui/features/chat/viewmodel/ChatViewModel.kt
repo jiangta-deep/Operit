@@ -1777,6 +1777,19 @@ class ChatViewModel(private val context: Context) : ViewModel() {
         attachmentDelegate.removeAttachment(filePath)
     }
 
+    /** 语音条：把录好的音频作为附件加入并立即发送 */
+    fun sendVoiceAttachment(filePath: String) {
+        viewModelScope.launch {
+            try {
+                attachmentDelegate.handleAttachment(filePath)
+            } catch (e: Exception) {
+                AppLogger.e(TAG, "处理语音附件失败", e)
+                return@launch
+            }
+            sendUserMessage()
+        }
+    }
+
     /** Inserts a reference to an attachment at the current cursor position in the user's message */
     fun insertAttachmentReference(attachment: AttachmentInfo) {
         val currentMessage = userMessage.value
