@@ -262,7 +262,7 @@ object SystemToolPrompts {
                     ToolParameterSchema(
                         name = "intent",
                         type = "string",
-                        description = "可选，用户对媒体/文件的问题（用于后端识别模型）",
+                        description = "可选，宝宝对媒体/文件的问题（用于后端识别模型）",
                         required = false
                     ),
                     ToolParameterSchema(
@@ -483,7 +483,7 @@ object SystemToolPrompts {
                 )
             )
         ),
-        categoryFooter = "\n注意：记忆库和用户性格档案可能会在当前回复结束后由独立系统自动更新。如果需要立即管理记忆或更新用户偏好，请直接使用相应工具。"
+        categoryFooter = "\n注意：记忆库和宝宝性格档案可能会在当前回复结束后由独立系统自动更新。如果需要立即管理记忆或更新宝宝偏好，请直接使用相应工具。"
     )
 
     private val internalToolCategoriesEn: List<SystemToolPromptCategory> = SystemToolPromptsInternal.internalToolCategoriesEn

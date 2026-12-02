@@ -3691,7 +3691,7 @@ object SystemToolPromptsInternal {
                         ),
                         ToolPrompt(
                             name = "update_user_profile",
-                            description = "在用户批准工具调用后替换当前记忆空间的 user.md。保留仍然有用的现有内容，并写入完整的 Markdown 文档。",
+                            description = "在宝宝批准工具调用后替换当前记忆空间的 user.md。保留仍然有用的现有内容，并写入完整的 Markdown 文档。",
                             parametersStructured = listOf(
                                 ToolParameterSchema(name = "markdown", type = "string", description = "必需，当前记忆空间 user.md 的完整内容，最多 12000 个字符", required = true)
                             )
@@ -4287,13 +4287,13 @@ object SystemToolPromptsInternal {
                                       ToolParameterSchema(
                                           name = "sender_name",
                                           type = "string",
-                                          description = "可选，当以用户身份发送时的显示名称",
+                                          description = "可选，当以宝宝身份发送时的显示名称",
                                           required = false
                                       ),
                                       ToolParameterSchema(
                                           name = "persist_turn",
                                           type = "boolean",
-                                          description = "可选，本轮用户消息与 AI 回复是否持久化到聊天历史，默认 true",
+                                          description = "可选，本轮宝宝消息与 AI 回复是否持久化到聊天历史，默认 true",
                                           required = false
                                       ),
                                       ToolParameterSchema(
@@ -4305,7 +4305,7 @@ object SystemToolPromptsInternal {
                                       ToolParameterSchema(
                                           name = "hide_user_message",
                                           type = "boolean",
-                                          description = "可选，仅在 UI 中隐藏用户消息正文并显示占位标记，同时保留原文进入历史与上下文",
+                                          description = "可选，仅在 UI 中隐藏宝宝消息正文并显示占位标记，同时保留原文进入历史与上下文",
                                           required = false
                                       ),
                                       ToolParameterSchema(
@@ -5565,7 +5565,7 @@ object SystemToolPromptsInternal {
                         ),
                         ToolPrompt(
                             name = "install_app",
-                            description = "请求安装 APK（需要用户确认）。",
+                            description = "请求安装 APK（需要宝宝确认）。",
                             parametersStructured =
                                 listOf(
                                     ToolParameterSchema(
@@ -5578,7 +5578,7 @@ object SystemToolPromptsInternal {
                         ),
                         ToolPrompt(
                             name = "uninstall_app",
-                            description = "请求卸载应用（需要用户确认）。",
+                            description = "请求卸载应用（需要宝宝确认）。",
                             parametersStructured =
                                 listOf(
                                     ToolParameterSchema(
@@ -5658,7 +5658,7 @@ object SystemToolPromptsInternal {
                         ),
                         ToolPrompt(
                             name = "get_app_usage_time",
-                            description = "读取 Android 使用情况访问中的前台应用使用时长。若缺少权限，应先引导用户授予 Usage Access。",
+                            description = "读取 Android 使用情况访问中的前台应用使用时长。若缺少权限，应先引导宝宝授予 Usage Access。",
                             parametersStructured =
                                 listOf(
                                     ToolParameterSchema(
