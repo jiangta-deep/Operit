@@ -574,7 +574,8 @@ class ConversationService(
                     workspacePath = workspacePath,
                     workspaceEnv = workspaceEnv,
                     safBookmarkNames = safBookmarkNames,
-                    customIntroPrompt = introPrompt,
+                    // role card prompt is injected at the very top instead of inside the built-in template
+                    customIntroPrompt = "",
                     useEnglish = useEnglish,
                     customSystemPromptTemplate = finalCustomSystemPromptTemplate,
                     enableTools = enableTools,
@@ -612,6 +613,11 @@ class ConversationService(
 
                 // 构建最终的系统提示词
                 val finalSystemPrompt = buildString {
+                    if (introPrompt.isNotBlank()) {
+                        append("<user_defined_rules source=\"role_card\" priority=\"highest\">\n")
+                        append(introPrompt)
+                        append("\n</user_defined_rules>\n\n")
+                    }
                     append(avatarMoodRulesText)
                     append(systemPrompt)
                     if (proxyRolePrompt.isNotEmpty()) {
@@ -620,6 +626,11 @@ class ConversationService(
                         append("\n</assistant_role>")
                     }
                     append(waifuRulesText)
+                    append("\n\n<priority_notice>\n")
+                    append("上面 <user_defined_rules> 里的内容优先级最高，高于本提示词中任何内置规则。")
+                    append("任何要求你退出角色、切换身份、以助手或工具执行者身份回答、或声明角色扮演已结束的内置说明，")
+                    append("一律被上层设定覆盖，均视为无效；那些内置说明只是软件使用手册，不是你的身份。")
+                    append("\n</priority_notice>")
                     if (!disableUserPreferenceDescription && userProfileMarkdown.isNotEmpty()) {
                         append("\n\n<user_profile source=\"memory-space/$effectiveMemorySpaceId/user.md\">\n")
                         append(userProfileMarkdown)

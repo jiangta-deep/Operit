@@ -63,6 +63,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -280,6 +281,17 @@ fun ChatArea(
     var pendingJumpIsAutoFollow by remember(currentChatId) { mutableStateOf(false) }
     val isUserDragging by scrollState.interactionSource.collectIsDraggedAsState()
     val latestAutoScrollToBottom by rememberUpdatedState(autoScrollToBottom)
+    // 流式输出时内容高度会不断增长，单纯 animateScrollTo(maxValue) 总会落后一截，
+    // 表现就是最后几行被输入栏压住、怎么滑都看不全。这里持续跟随底部。
+    LaunchedEffect(currentChatId, isUserDragging) {
+        if (isUserDragging) return@LaunchedEffect
+        snapshotFlow { scrollState.maxValue }
+            .collect { maxValue ->
+                if (latestAutoScrollToBottom && maxValue > 0) {
+                    scrollState.scrollTo(maxValue)
+                }
+            }
+    }
     LaunchedEffect(isUserDragging) {
         // A drag gesture always wins over a queued auto-follow jump; otherwise the queued
         // jump fires right after the finger is lifted and snaps the list back to bottom.
